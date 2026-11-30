@@ -1,4 +1,4 @@
-# A Flutter Mobile App + Laravel REST API (Phase 1)
+# Flutter Mobile App + Laravel REST API (Phase 1)
 
 ## Description
 
