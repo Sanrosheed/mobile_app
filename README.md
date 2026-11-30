@@ -1,9 +1,16 @@
+# A Flutter Mobile App + Laravel REST API (Phase 1)
+
+## Description
+
+*A simple mobile application using Flutter, supported by a PHP Laravel REST API. This application demonstrates a successful communication between a mobile frontend and backend as well as data retrieval, form submission, validation, and basic error handling.*
+
+
 ## Project structure
 
 ```
 mobile_app/
-├── backend/   Laravel API (files to place in a fresh Laravel project)
-├── mobile/    Flutter app (lib/ folder to place in a fresh Flutter project)
+├── backend/   
+├── mobile/    
 └── README.md
 ```
 
