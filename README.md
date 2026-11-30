@@ -122,7 +122,3 @@ curl -X POST http://localhost:8000/api/items \
 - Details screen for a single record
 - Add form with client-side and server-side validation
 - Loading indicators, success messages and error messages (including no connection and timeout)
-
-## Screenshots
-
-Add screenshots in a `screenshots/` folder (home, list, details, form, validation error, sample API response).
