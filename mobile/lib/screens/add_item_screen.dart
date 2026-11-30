@@ -15,9 +15,12 @@ class _AddItemScreenState extends State<AddItemScreen> {
   final descriptionController = TextEditingController();
   final categoryController = TextEditingController();
   final ApiService api = ApiService();
+  
 
   bool isLoading = false;
   Map<String, dynamic> serverErrors = {};
+
+
 
   @override
   void dispose() {

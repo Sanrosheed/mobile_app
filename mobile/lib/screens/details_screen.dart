@@ -12,6 +12,8 @@ class DetailsScreen extends StatefulWidget {
   State<DetailsScreen> createState() => _DetailsScreenState();
 }
 
+
+
 class _DetailsScreenState extends State<DetailsScreen> {
   final ApiService api = ApiService();
   late Future<Item> futureItem;

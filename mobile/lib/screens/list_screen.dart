@@ -16,6 +16,7 @@ class _ListScreenState extends State<ListScreen> {
   final ApiService api = ApiService();
   late Future<List<Item>> futureItems;
 
+
   @override
   void initState() {
     super.initState();
@@ -35,7 +36,9 @@ class _ListScreenState extends State<ListScreen> {
       floatingActionButton: FloatingActionButton(
         onPressed: () async {
           final added = await Navigator.push(
-              context, MaterialPageRoute(builder: (_) => const AddItemScreen()));
+            context,
+            MaterialPageRoute(builder: (_) => const AddItemScreen()),
+          );
           if (added == true) reload();
         },
         child: const Icon(Icons.add),
@@ -73,7 +76,10 @@ class _ListScreenState extends State<ListScreen> {
               itemBuilder: (context, index) {
                 final item = items[index];
                 return Card(
-                  margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   child: ListTile(
                     title: Text(item.title),
                     subtitle: Text(item.category),
@@ -81,7 +87,9 @@ class _ListScreenState extends State<ListScreen> {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (_) => DetailsScreen(id: item.id)),
+                        MaterialPageRoute(
+                          builder: (_) => DetailsScreen(id: item.id),
+                        ),
                       );
                     },
                   ),
