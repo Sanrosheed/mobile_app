@@ -6,8 +6,6 @@ import 'package:http/http.dart' as http;
 
 import '../models/item.dart';
 
-// Android emulator uses 10.0.2.2 to reach the laptop's localhost.
-// For a physical phone, change this to your computer's IP e.g. http://192.168.1.5:8000/api
 const String baseUrl = 'http://10.0.2.2:8000/api';
 
 class ApiException implements Exception {
@@ -68,7 +66,7 @@ class ApiService {
     throw ApiException(body['message'] ?? 'Failed to create item');
   }
 
-  // wraps the request so network problems give a readable message
+
   Future<http.Response> _send(Future<http.Response> Function() request) async {
     try {
       return await request().timeout(const Duration(seconds: 10));

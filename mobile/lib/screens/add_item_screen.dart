@@ -27,7 +27,6 @@ class _AddItemScreenState extends State<AddItemScreen> {
     super.dispose();
   }
 
-  // returns the first server error for a field, if any
   String? serverError(String field) {
     if (serverErrors[field] != null) {
       return serverErrors[field][0];
@@ -63,7 +62,6 @@ class _AddItemScreenState extends State<AddItemScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(e.message), backgroundColor: Colors.red),
       );
-      // run validators again so the server messages show under the fields
       _formKey.currentState!.validate();
     }
   }
