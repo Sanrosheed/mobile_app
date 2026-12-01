@@ -6,7 +6,9 @@ import 'package:http/http.dart' as http;
 
 import '../models/item.dart';
 
-const String baseUrl = 'http://10.0.2.2:8000/api';
+const String baseUrl =
+    'https://mobileapp-production-7a0367aa.up.railway.app/api';
+// const String baseUrl = 'http://10.0.2.2:8000/api';
 
 class ApiException implements Exception {
   final String message;
@@ -25,7 +27,9 @@ class ApiService {
   };
 
   Future<List<Item>> getItems() async {
-    final response = await _send(() => http.get(Uri.parse('$baseUrl/items'), headers: headers));
+    final response = await _send(
+      () => http.get(Uri.parse('$baseUrl/items'), headers: headers),
+    );
     final body = jsonDecode(response.body);
 
     if (response.statusCode == 200) {
@@ -36,7 +40,9 @@ class ApiService {
   }
 
   Future<Item> getItem(int id) async {
-    final response = await _send(() => http.get(Uri.parse('$baseUrl/items/$id'), headers: headers));
+    final response = await _send(
+      () => http.get(Uri.parse('$baseUrl/items/$id'), headers: headers),
+    );
     final body = jsonDecode(response.body);
 
     if (response.statusCode == 200) {
@@ -45,33 +51,43 @@ class ApiService {
     throw ApiException(body['message'] ?? 'Failed to load item');
   }
 
-  Future<Item> createItem(String title, String description, String category) async {
-    final response = await _send(() => http.post(
-          Uri.parse('$baseUrl/items'),
-          headers: headers,
-          body: jsonEncode({
-            'title': title,
-            'description': description,
-            'category': category,
-          }),
-        ));
+  Future<Item> createItem(
+    String title,
+    String description,
+    String category,
+  ) async {
+    final response = await _send(
+      () => http.post(
+        Uri.parse('$baseUrl/items'),
+        headers: headers,
+        body: jsonEncode({
+          'title': title,
+          'description': description,
+          'category': category,
+        }),
+      ),
+    );
     final body = jsonDecode(response.body);
 
     if (response.statusCode == 201) {
       return Item.fromJson(body['data']);
     }
     if (response.statusCode == 422) {
-      throw ApiException(body['message'] ?? 'Validation failed', errors: body['errors']);
+      throw ApiException(
+        body['message'] ?? 'Validation failed',
+        errors: body['errors'],
+      );
     }
     throw ApiException(body['message'] ?? 'Failed to create item');
   }
-
 
   Future<http.Response> _send(Future<http.Response> Function() request) async {
     try {
       return await request().timeout(const Duration(seconds: 10));
     } on SocketException {
-      throw ApiException('No connection to the server. Check that the API is running.');
+      throw ApiException(
+        'No connection to the server. Check that the API is running.',
+      );
     } on TimeoutException {
       throw ApiException('The request timed out. Please try again.');
     } on FormatException {
